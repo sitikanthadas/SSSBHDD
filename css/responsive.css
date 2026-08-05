@@ -1,0 +1,265 @@
+/*==========================================
+RESPONSIVE.CSS
+==========================================*/
+
+
+/* Large Screens */
+
+@media (max-width:1400px){
+
+    .hero-card{
+
+        max-width:1000px;
+
+    }
+
+}
+
+
+/* Laptop */
+
+@media (max-width:1200px){
+
+    .logo{
+
+        width:260px;
+
+    }
+
+    .hero-card h1{
+
+        font-size:50px;
+
+    }
+
+    .quote{
+
+        width:90%;
+
+        font-size:28px;
+
+    }
+
+}
+
+
+/* Tablet */
+
+@media (max-width:992px){
+
+    .hero-card{
+
+        padding:15px;
+
+    }
+
+    .logo{
+
+        width:220px;
+
+    }
+
+    .hero-card h1{
+
+        font-size:42px;
+
+    }
+
+    .hero-card h1 span{
+
+        font-size:24px;
+
+    }
+
+    .quote{
+
+        font-size:24px;
+
+        width:95%;
+
+    }
+
+    .room-section h2{
+
+        font-size:28px;
+
+    }
+
+    .room-box{
+
+        width:100%;
+
+    }
+
+    .search-btn{
+
+        width:100%;
+
+    }
+
+    .login-form{
+
+        flex-direction:column;
+
+    }
+
+    .input-box{
+
+        width:100%;
+
+    }
+
+    .login-btn{
+
+        width:100%;
+
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width:768px){
+
+    .wrapper{
+
+        padding:20px 10px;
+
+    }
+
+    .logo{
+
+        width:170px;
+
+    }
+
+    .hero-card h1{
+
+        font-size:34px;
+
+    }
+
+    .hero-card h1 span{
+
+        font-size:18px;
+
+    }
+
+    .quote{
+
+        font-size:20px;
+
+        line-height:1.5;
+
+    }
+
+    .room-section h2{
+
+        font-size:24px;
+
+    }
+
+    .room-box{
+
+        height:58px;
+
+    }
+
+    .room-box select{
+
+        font-size:17px;
+
+    }
+
+    .search-btn{
+
+        height:60px;
+
+        font-size:22px;
+
+    }
+
+    .login-card{
+
+        padding:25px 20px;
+
+    }
+
+    .login-title h3{
+
+        font-size:24px;
+
+    }
+
+    .login-title span{
+
+        width:70px;
+
+    }
+
+    .input-box input{
+
+        height:55px;
+
+        font-size:16px;
+
+    }
+
+    .login-btn{
+
+        height:55px;
+
+        font-size:20px;
+
+    }
+
+}
+
+
+/* Small Phones */
+
+@media (max-width:480px){
+
+    .logo{
+
+        width:140px;
+
+    }
+
+    .hero-card h1{
+
+        font-size:28px;
+
+    }
+
+    .quote{
+
+        font-size:18px;
+
+    }
+
+    .room-section h2{
+
+        font-size:20px;
+
+    }
+
+    footer{
+
+        font-size:14px;
+
+        padding:0 10px;
+
+    }
+
+}
+@media(max-width:768px){
+
+    .date-box{
+
+        width:100%;
+
+    }
+
+}

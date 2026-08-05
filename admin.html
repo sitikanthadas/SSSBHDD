@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SSSBHDD Newspaper Distribution System</title>
+
+    <link rel="icon" href="images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =====================================
+                SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <img src="images/logo.png" alt="SSSBHDD Logo">
+
+            <h2>SSSBHDD</h2>
+
+            <p>Newspaper Distribution</p>
+
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li class="active" onclick="window.location.href='admin.html'">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Dashboard</span>
+
+                </li>
+
+                <li onclick="window.location.href='history.html'">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    <span>History</span>
+
+                </li>
+
+                <li onclick="window.location.href='supplier.html'">
+
+                    <i class="fa-solid fa-truck"></i>
+
+                    <span>Supplier</span>
+
+                </li>
+
+                <li onclick="window.location.href='settings.html'">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>Settings</span>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </aside>
+
+
+
+
+
+    <!-- =====================================
+                MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+
+
+        <!-- =====================================
+                    HEADER
+        ====================================== -->
+
+        <header class="page-header">
+
+            <div class="header-left">
+
+                <h1>Admin Dashboard</h1>
+
+                <p>Sri Sathya Sai Brindavan Boys Hostel</p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <div class="admin-profile">
+
+                    <div class="profile-icon">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Administrator</h3>
+
+                        <span id="today"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+
+
+        <!-- =====================================
+                TOP INFORMATION CARDS
+        ====================================== -->
+
+        <section class="top-cards">
+
+            <!-- Date -->
+
+            <div class="card">
+
+                <div class="card-icon">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>Distribution Date</h3>
+
+                    <input
+                        type="date"
+                        id="distributionDate">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Distributor -->
+
+            <div class="card">
+
+                <div class="card-icon">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>Distributor</h3>
+
+                    <select id="distributor">
+
+    <option value="">Select Distributor</option>
+    <option value="Siti">Siti</option>
+    <option value="Pavan">Pavan</option>
+    <option value="Akash">Akash</option>
+
+</select>
+
+                </div>
+
+            </div>
+
+
+
+
+            <!-- Progress -->
+
+            <div class="card">
+
+                <div class="card-icon">
+
+                    <i class="fa-solid fa-newspaper"></i>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>Today's Progress</h3>
+
+                    <h2 id="progressCount">0 / 0</h2>
+
+                    <small>Rooms Delivered</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+        <!-- =====================================
+                TODAY'S DISTRIBUTION
+        ====================================== -->
+
+        <section class="distribution-section">
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-newspaper"></i>
+
+                <h2>Today's Distribution</h2>
+
+            </div>
+
+
+
+            <!-- =====================================
+                    DISTRIBUTION TABLE
+            ====================================== -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Room</th>
+
+                            <th>Hindu</th>
+
+                            
+
+                            <th>ET</th>
+
+                            <th>Mint</th>
+
+                            <th>
+                                <div class="status-heading">
+                                    <span>Status</span>
+                                    <button id="allRoomsButton" class="all-rooms-btn" type="button">
+                                        <i class="fa-solid fa-check-double"></i>
+                                        All Rooms
+                                    </button>
+                                </div>
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="distributionTable">
+                                                <!-- Dynamic rows will be inserted here by admin.js -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- =====================================
+                    SAVE SECTION
+            ====================================== -->
+
+            <div class="save-section">
+
+                <button id="saveButton">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Today's Distribution
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =====================================
+                    SUCCESS MESSAGE
+            ====================================== -->
+
+            <div id="saveMessage" class="save-message">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Today's distribution has been saved successfully.
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================
+        JAVASCRIPT
+===================================== -->
+
+
+
+</body>
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/admin.js"></script>
+</html>

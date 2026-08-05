@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "firebase-tools": "^15.25.1"
+  },
+  "_npx": {
+    "packages": [
+      "firebase-tools"
+    ]
+  }
+}

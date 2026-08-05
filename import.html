@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import SSSBHDD data</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 32px; color: #153f7c; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; }
+    #log { margin-top: 18px; }
+    #log p { margin: 8px 0; }
+    #log .success { color: #146c39; font-weight: 700; }
+    #log .error { color: #b42318; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SSSBHDD data import</h1>
+    <p>Use this page once to add the rooms and distributors to Firebase.</p>
+    <button id="runImport" type="button">Import data</button>
+    <div id="log" aria-live="polite"></div>
+  </main>
+  <script type="module" src="js/import-data.js"></script>
+</body>
+</html>

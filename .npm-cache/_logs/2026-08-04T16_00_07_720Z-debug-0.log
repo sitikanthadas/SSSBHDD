@@ -1,0 +1,18 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.2
+2 info using node@v24.13.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\LENOVO\Desktop\SSSBHDD\.npm-cache\_npx\7750544ccf494d8b\node_modules\re2\.npmrc
+5 silly config load:file:C:\Users\LENOVO\.npmrc
+6 silly config load:file:C:\Users\LENOVO\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm run verify-build
+8 verbose argv "run" "verify-build"
+9 verbose logfile logs-max:10 dir:C:\Users\LENOVO\Desktop\SSSBHDD\.npm-cache\_logs\2026-08-04T16_00_07_720Z-
+10 verbose logfile C:\Users\LENOVO\Desktop\SSSBHDD\.npm-cache\_logs\2026-08-04T16_00_07_720Z-debug-0.log
+11 silly logfile done cleaning log files
+12 verbose cwd C:\Users\LENOVO\Desktop\SSSBHDD\.npm-cache\_npx\7750544ccf494d8b\node_modules\re2
+13 verbose os Windows_NT 10.0.26200
+14 verbose node v24.13.0
+15 verbose npm  v11.6.2
+16 verbose exit 0
+17 info ok

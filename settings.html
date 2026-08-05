@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | SSSBHDD</title>
+  <link rel="icon" href="images/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css"><link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo"><img src="images/logo.png" alt="SSSBHDD Logo"><h2>SSSBHDD</h2><p>Newspaper Distribution</p></div>
+      <nav><ul>
+        <li onclick="window.location.href='admin.html'"><i class="fa-solid fa-house"></i><span>Dashboard</span></li>
+        <li onclick="window.location.href='supplier.html'"><i class="fa-solid fa-truck"></i><span>Supplier</span></li>
+        <li onclick="window.location.href='history.html'"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></li>
+        <li class="active" onclick="window.location.href='settings.html'"><i class="fa-solid fa-gear"></i><span>Settings</span></li>
+      </ul></nav>
+    </aside>
+    <main class="main-content">
+      <header class="page-header"><div><h1>Settings</h1><p>Manage rooms, room leaders, and your administrator account</p></div><div class="profile-icon"><i class="fa-solid fa-gear"></i></div></header>
+      <div id="settingsMessage" class="page-message" role="status"></div>
+      <div class="tabs" role="tablist"><button class="tab active" data-tab="rooms" type="button"><i class="fa-solid fa-door-open"></i> Rooms & leaders</button><button class="tab" data-tab="account" type="button"><i class="fa-solid fa-user-shield"></i> Admin account</button></div>
+      <section class="tab-panel active" id="roomsPanel">
+        <div class="settings-grid">
+          <form id="roomForm" class="settings-card">
+            <h2 id="roomFormTitle"><i class="fa-solid fa-plus"></i> Add room</h2>
+            <input id="editingRoomId" type="hidden">
+            <label>Room number<input id="roomNo" required placeholder="Example: A-09"></label>
+            <label>Room leader name<input id="leaderName" placeholder="Enter leader's name"></label>
+            <fieldset><legend>Newspaper subscriptions</legend><label class="check-label"><input id="hindu" type="checkbox"> The Hindu <span>₹270/month</span></label><label class="check-label"><input id="et" type="checkbox"> Economic Times <span>₹200/month</span></label><label class="check-label"><input id="mint" type="checkbox"> Mint <span>Rate to be set later</span></label></fieldset>
+            <button class="primary-action" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save room</button><button id="cancelEdit" class="secondary-action" type="button" hidden>Cancel edit</button>
+          </form>
+          <div class="settings-card guide-card"><h2><i class="fa-solid fa-circle-info"></i> How it works</h2><p>Rooms and leaders saved here appear on the dashboard and in the monthly payment history.</p><p>Disabling a room hides it from new daily distributions while preserving its previous payment history.</p></div>
+        </div>
+        <div class="table-wrapper settings-table"><table><thead><tr><th>Room</th><th>Room leader</th><th>Subscriptions</th><th>Active</th><th>Actions</th></tr></thead><tbody id="roomsTable"><tr><td colspan="5">Loading rooms…</td></tr></tbody></table></div>
+      </section>
+      <section class="tab-panel" id="accountPanel">
+        <div class="account-layout">
+        <form id="accountForm" class="settings-card account-card">
+          <h2><i class="fa-solid fa-lock"></i> Update sign-in details</h2><p>Enter your current password to protect changes to the administrator account.</p>
+          <label>Email (username)<input id="adminEmail" type="email" required></label>
+          <label>New password <small>Leave blank to keep the current password.</small><input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters"></label>
+          <label>Current password<input id="currentPassword" type="password" required></label>
+          <button class="primary-action" type="submit"><i class="fa-solid fa-shield-halved"></i> Update account</button>
+        </form>
+        <form id="createAdminForm" class="settings-card account-card create-admin-card">
+          <h2><i class="fa-solid fa-user-plus"></i> Create administrator</h2>
+          <p>Create a separate sign-in account for another administrator. They can use these details on the main login page.</p>
+          <label>New admin email (username)<input id="newAdminEmail" type="email" required placeholder="admin@example.com"></label>
+          <label>New password <small>Use at least 6 characters.</small><input id="newAdminPassword" type="password" minlength="6" required></label>
+          <label>Confirm new password<input id="confirmAdminPassword" type="password" minlength="6" required></label>
+          <button class="primary-action" type="submit"><i class="fa-solid fa-user-plus"></i> Create administrator</button>
+        </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

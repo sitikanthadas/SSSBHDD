@@ -1,0 +1,755 @@
+/* ===========================
+   SSSBHDD WEBSITE
+   style.css
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    background:#f5f5f5;
+
+    position:relative;
+
+}
+
+
+/*==========================
+BACKGROUND
+==========================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:url("../images/background.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    z-index:-3;
+
+}
+
+
+/* Golden Overlay */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at top,
+
+    rgba(255,223,150,.65),
+
+    rgba(255,255,255,.45) 35%,
+
+    rgba(255,255,255,.70) 70%),
+
+    linear-gradient(
+
+    rgba(255,255,255,.25),
+
+    rgba(255,255,255,.60));
+
+    backdrop-filter:blur(3px);
+
+    z-index:-2;
+
+}
+
+
+/* Decorative Border */
+
+.page-border{
+
+    position:fixed;
+
+    inset:15px;
+
+    border-radius:25px;
+
+    border:1px solid rgba(255,220,160,.45);
+
+    pointer-events:none;
+
+    z-index:50;
+
+}
+
+
+/*==========================
+MAIN WRAPPER
+==========================*/
+
+.wrapper{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px 20px;
+
+}
+
+
+/*==========================
+MAIN CARD
+==========================*/
+
+.hero-card{
+
+    width:100%;
+
+    max-width:1050px;
+
+    text-align:center;
+
+    padding:20px;
+
+}
+
+
+/*==========================
+LOGO
+==========================*/
+
+.logo-wrapper{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:15px;
+
+}
+
+.logo{
+
+    width:310px;
+
+    max-width:90%;
+
+    filter:drop-shadow(0 18px 30px rgba(0,0,0,.25));
+
+}
+
+
+/*==========================
+TITLE
+==========================*/
+
+.hero-card h1{
+
+    font-family:'Cinzel',serif;
+
+    font-size:58px;
+
+    font-weight:700;
+
+    color:#123c79;
+
+    text-shadow:
+
+    0 2px 2px white,
+
+    0 5px 18px rgba(0,0,0,.18);
+
+}
+
+.hero-card h1 span{
+
+    display:block;
+
+    margin-top:8px;
+
+    font-size:30px;
+
+}
+
+
+/*==========================
+DIVIDER
+==========================*/
+
+.divider{
+
+    width:180px;
+
+    height:2px;
+
+    margin:28px auto;
+
+    background:linear-gradient(
+
+    to right,
+
+    transparent,
+
+    #d8a63b,
+
+    transparent);
+
+}
+
+.divider.small{
+
+    width:120px;
+
+}
+
+
+/*==========================
+QUOTE
+==========================*/
+
+.quote{
+
+    width:82%;
+
+    margin:auto;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:31px;
+
+    font-style:italic;
+
+    color:#274d80;
+
+    line-height:1.55;
+
+}
+
+
+/*==========================
+ROOM SECTION
+==========================*/
+
+.room-section{
+
+    margin-top:45px;
+
+}
+
+.room-section h2{
+
+    font-family:"Cinzel",serif;
+
+    color:#123c79;
+
+    font-size:34px;
+
+    margin-bottom:22px;
+
+}
+
+.room-section h2 i{
+
+    color:#d9487b;
+
+    margin-right:10px;
+
+}
+
+
+/*==========================
+ROOM BOX
+==========================*/
+
+.room-box{
+
+    width:520px;
+
+    max-width:95%;
+
+    height:68px;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:0 22px;
+
+    box-shadow:
+
+    0 12px 25px rgba(0,0,0,.12);
+
+}
+
+.room-box i{
+
+    color:#c84d78;
+
+    font-size:22px;
+
+}
+
+.room-box select{
+
+    flex:1;
+
+    margin:0 15px;
+
+    border:none;
+
+    background:transparent;
+
+    outline:none;
+
+    font-size:20px;
+
+    font-family:Poppins;
+
+    color:#555;
+
+    appearance:none;
+
+    cursor:pointer;
+
+}
+/*==========================================
+SEARCH BUTTON
+==========================================*/
+
+.search-btn{
+
+    width:520px;
+
+    max-width:95%;
+
+    height:72px;
+
+    margin-top:22px;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    font-size:28px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(180deg,#df5f93,#bf3d71);
+
+    box-shadow:
+    0 10px 0 #992b57,
+    0 18px 35px rgba(191,61,113,.35);
+
+    transition:.25s;
+
+}
+
+.search-btn i{
+
+    margin-right:10px;
+
+}
+
+.search-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 14px 0 #992b57,
+    0 25px 45px rgba(0,0,0,.25);
+
+}
+
+.search-btn:active{
+
+    transform:translateY(6px);
+
+    box-shadow:
+    0 3px 0 #992b57,
+    0 8px 18px rgba(0,0,0,.18);
+
+}
+
+
+/*==========================================
+LOGIN CARD
+==========================================*/
+
+.login-card{
+
+    margin-top:45px;
+
+    background:rgba(255,255,255,.82);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:28px;
+
+    padding:35px;
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.15);
+
+}
+
+
+/*==========================================
+LOGIN TITLE
+==========================================*/
+
+.login-title{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:18px;
+
+    margin-bottom:30px;
+
+}
+
+.login-title span{
+
+    width:160px;
+
+    height:2px;
+
+    background:linear-gradient(to right,
+    transparent,
+    #d7ab44,
+    transparent);
+
+}
+
+.login-title h3{
+
+    font-family:'Cinzel',serif;
+
+    color:#143d7c;
+
+    font-size:34px;
+
+}
+
+.login-title h3 i{
+
+    margin-right:12px;
+
+}
+
+
+/*==========================================
+LOGIN FORM
+==========================================*/
+
+.login-form{
+
+    display:flex;
+
+    gap:18px;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+}
+
+
+/*==========================================
+INPUT BOX
+==========================================*/
+
+.input-box{
+
+    position:relative;
+
+    flex:1;
+
+    min-width:280px;
+
+}
+
+.input-box input{
+
+    width:100%;
+
+    height:62px;
+
+    border:none;
+
+    border-radius:16px;
+
+    padding-left:58px;
+
+    padding-right:55px;
+
+    font-size:18px;
+
+    background:white;
+
+    outline:none;
+
+    box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,.05),
+    0 8px 18px rgba(0,0,0,.08);
+
+    transition:.25s;
+
+}
+
+.input-box input:focus{
+
+    box-shadow:
+    0 0 0 3px rgba(20,61,124,.15),
+    0 10px 25px rgba(0,0,0,.12);
+
+}
+
+.input-box>i{
+
+    position:absolute;
+
+    left:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#4d6b9d;
+
+    font-size:20px;
+
+}
+
+
+/*==========================================
+PASSWORD BUTTON
+==========================================*/
+
+.eye-btn{
+
+    position:absolute;
+
+    right:15px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    color:#777;
+
+    font-size:18px;
+
+}
+
+.eye-btn:hover{
+
+    color:#123c79;
+
+}
+
+
+/*==========================================
+LOGIN BUTTON
+==========================================*/
+
+.login-btn{
+
+    height:62px;
+
+    width:210px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:600;
+
+    background:linear-gradient(180deg,#23569e,#133c78);
+
+    box-shadow:
+    0 10px 0 #0c2b58,
+    0 18px 30px rgba(19,60,120,.35);
+
+    transition:.25s;
+
+}
+
+.login-btn i{
+
+    margin-right:10px;
+
+}
+
+.login-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 14px 0 #0c2b58,
+    0 24px 40px rgba(0,0,0,.25);
+
+}
+
+.login-btn:active{
+
+    transform:translateY(6px);
+
+    box-shadow:
+    0 3px 0 #0c2b58,
+    0 8px 15px rgba(0,0,0,.15);
+
+}
+
+
+/*==========================================
+FOOTER
+==========================================*/
+
+footer{
+
+    text-align:center;
+
+    margin:35px 0;
+
+    color:#123c79;
+
+    font-size:16px;
+
+    font-weight:500;
+
+}
+
+footer strong{
+
+    font-family:'Cinzel',serif;
+
+}
+/*=========================================
+DATE SECTION
+=========================================*/
+
+.date-section{
+
+    margin:30px 0;
+
+    text-align:center;
+
+}
+
+.date-section h2{
+
+    color:#143d7c;
+
+    font-size:30px;
+
+    margin-bottom:18px;
+
+    font-weight:700;
+
+}
+
+.date-box{
+
+    width:520px;
+
+    height:65px;
+
+    margin:auto;
+
+    background:white;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:0 20px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.12);
+
+    border:2px solid rgba(255,215,120,.4);
+
+}
+
+.date-box i{
+
+    font-size:24px;
+
+    color:#d74d7f;
+
+    margin-right:18px;
+
+}
+
+.date-box input{
+
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    background:none;
+
+    font-size:20px;
+
+    color:#143d7c;
+
+    font-weight:600;
+
+}

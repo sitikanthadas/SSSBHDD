@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // This application only exposes administrator-created accounts. Every app
+    // collection is therefore available only after Firebase Authentication.
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

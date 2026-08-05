@@ -1,0 +1,248 @@
+/*==========================================
+ANIMATIONS.CSS
+==========================================*/
+
+
+/* Fade In */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* Floating Logo */
+
+@keyframes floatLogo{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+
+/* Glow Animation */
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:
+
+        0 0 10px rgba(255,200,80,.15);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 35px rgba(255,200,80,.45);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+        0 0 10px rgba(255,200,80,.15);
+
+    }
+
+}
+
+
+/* Pulse */
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.03);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* Slide Up */
+
+@keyframes slideUp{
+
+    from{
+
+        transform:translateY(60px);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:translateY(0);
+
+        opacity:1;
+
+    }
+
+}
+
+
+/* Rotate */
+
+@keyframes rotateSlow{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+
+/*==============================
+APPLY ANIMATIONS
+==============================*/
+
+.hero-card{
+
+    animation:fadeIn 1s ease;
+
+}
+
+.logo{
+
+    animation:floatLogo 4s ease-in-out infinite;
+
+}
+
+.login-card{
+
+    animation:slideUp 1s ease;
+
+}
+
+.search-btn{
+
+    transition:all .25s ease;
+
+}
+
+.login-btn{
+
+    transition:all .25s ease;
+
+}
+
+.room-box{
+
+    transition:.25s;
+
+}
+
+.room-box:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+
+    0 18px 40px rgba(0,0,0,.18);
+
+}
+
+.input-box input{
+
+    transition:.25s;
+
+}
+
+.input-box input:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.logo:hover{
+
+    animation:pulse .8s;
+
+}
+
+.login-card:hover{
+
+    animation:glow 2s infinite;
+
+}
+
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#143d7c;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ececec;
+
+}

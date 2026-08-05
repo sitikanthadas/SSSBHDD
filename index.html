@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SSSBH Daily Dispatch</title>
+
+    <link rel="icon" href="images/favicon.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Decorative Background -->
+
+    <div class="background"></div>
+
+    <div class="overlay"></div>
+
+    <!-- Decorative Border -->
+
+    <div class="page-border"></div>
+
+    <!-- Main Wrapper -->
+
+    <main class="wrapper">
+
+        <!-- Hero Card -->
+
+        <section class="hero-card">
+
+            <!-- Logo -->
+
+            <div class="logo-wrapper">
+
+                <img src="images/logo.png" class="logo" alt="SSSBHDD Logo">
+
+            </div>
+
+            <!-- Heading -->
+
+            <h1>
+
+                SSSBH Daily Dispatch
+
+                <span>(SSSBHDD)</span>
+
+            </h1>
+
+            <!-- Decorative Divider -->
+
+            <div class="divider"></div>
+
+            <!-- Quote -->
+
+            <p class="quote">
+
+                "The ultimate aim of education is the concentration of the mind and
+                the building of character, rather than just the collection of external
+                facts."
+
+            </p>
+
+            <div class="divider small"></div>
+
+            <!-- DATE SECTION -->
+
+<section class="date-section">
+
+    <h2>
+        <i class="fa-solid fa-calendar-days"></i>
+        Select Newspaper Date
+    </h2>
+
+    <div class="date-box">
+
+        <i class="fa-solid fa-calendar"></i>
+
+        <input
+            type="date"
+            id="dispatchDate"
+        >
+
+    </div>
+
+</section>
+            <!-- Room Search -->
+
+
+            <section class="room-section">
+
+                <h2>
+
+                    <i class="fa-solid fa-bed"></i>
+
+                    Put your room number
+
+                </h2>
+
+                <div class="room-box">
+
+                    <i class="fa-solid fa-building"></i>
+
+                    <select id="roomNumber">
+
+    <option value="">Select Room Number</option>
+
+    <option>A - 01</option>
+    <option>A - 02</option>
+    <option>A - 03</option>
+    <option>A - 04</option>
+    <option>A - 05</option>
+    <option>A - 06</option>
+    <option>A - 07</option>
+    <option>A - 08</option>
+
+    <option>B - 01</option>
+    <option>B - 02</option>
+    <option>B - 03</option>
+    <option>B - 04</option>
+    <option>B - 05</option>
+    <option>B - 06</option>
+    <option>B - 07</option>
+    <option>B - 08</option>
+
+    <option>C - 04</option>
+    <option>C - 05</option>
+    <option>C - 06</option>
+    <option>C - 07</option>
+    <option>C - 08</option>
+
+    <option>NA - 04</option>
+    <option>NA - 17</option>
+    <option>NA - 18</option>
+
+    <option>NB - 05</option>
+    <option>NB - 20</option>
+
+    <option>NC - 03T</option>
+    <option>NC - 05</option>
+    <option>NC - 06</option>
+    <option>NC - 08</option>
+    <option>NC - 10</option>
+    <option>NC - 12</option>
+    <option>NC - 13</option>
+    <option>NC - 14</option>
+    <option>NC - 15</option>
+
+</select>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+                <button class="search-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search
+
+                </button>
+
+            </section>
+
+            <!-- Login Card -->
+
+            <section class="login-card">
+
+                <div class="login-title">
+
+                    <span></span>
+
+                    <h3>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Admin Login
+
+                    </h3>
+
+                    <span></span>
+
+                </div>
+
+                <div class="login-form">
+
+                    <!-- Username -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            placeholder="Admin Username"
+                            id="username">
+
+                    </div>
+
+                    <!-- Password -->
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            placeholder="Admin Password"
+                            id="password">
+
+                        <button
+                            class="eye-btn"
+                            type="button">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- Login -->
+
+                    <button class="login-btn">
+
+                        <i class="fa-solid fa-lock-open"></i>
+
+                        Login
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <!-- Footer -->
+
+<footer>
+
+    Designed & Developed for
+
+    <strong>
+
+        Sri Sathya Sai Brindavan Boys Hostel
+
+    </strong>
+
+</footer>
+
+<!-- JavaScript -->
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/auth.js"></script>
+<script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>
+
+    

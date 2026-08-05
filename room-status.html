@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room Delivery Status | SSSBHDD</title>
+  <link rel="icon" href="images/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="css/room-status.css">
+</head>
+<body>
+  <div class="background"></div>
+  <div class="overlay"></div>
+  <div class="page-border"></div>
+
+  <main class="status-page">
+    <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to search</a>
+    <section class="status-card">
+      <img src="images/logo.png" class="logo" alt="SSSBHDD logo">
+      <p class="eyebrow">SSSBH Daily Dispatch</p>
+      <h1>Your Newspaper Status</h1>
+      <div class="divider"></div>
+
+      <div class="room-heading">
+        <i class="fa-solid fa-door-open"></i>
+        <div>
+          <span>Room Number</span>
+          <h2 id="roomNumber">—</h2>
+        </div>
+      </div>
+      <p class="selected-date"><i class="fa-solid fa-calendar-days"></i> <span id="selectedDate">Loading date…</span></p>
+
+      <section class="info-section">
+        <h3><i class="fa-solid fa-newspaper"></i> Subscribed Newspapers</h3>
+        <div id="newspapers" class="newspaper-list"><p>Loading subscriptions…</p></div>
+      </section>
+
+      <section class="leader-section">
+        <i class="fa-solid fa-user-group"></i>
+        <div><span>Room Leader</span><strong id="roomLeader">To be added</strong></div>
+      </section>
+
+      <section id="paymentCard" class="payment-card loading">
+        <div class="payment-icon"><i class="fa-solid fa-wallet"></i></div>
+        <div class="payment-content">
+          <span class="payment-label">Three-month advance newspaper payment</span>
+          <h3 id="paymentAmount">Checking payment details…</h3>
+          <p id="paymentDueDate">Please wait a moment.</p>
+        </div>
+        <span id="paymentBadge" class="payment-badge">Loading</span>
+      </section>
+
+      <section id="deliveryNotice" class="notice loading">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        <div><h3>Checking delivery status</h3><p>Please wait a moment.</p></div>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="js/room-status.js"></script>
+</body>
+</html>
