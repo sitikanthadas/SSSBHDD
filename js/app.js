@@ -1,6 +1,31 @@
+import { db } from "./firebase.js";
+import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
 /*=============================
 TODAY'S DATE
 =============================*/
+
+async function loadPublicRooms() {
+    const roomSelect = document.getElementById("roomNumber");
+    if (!roomSelect) return;
+
+    try {
+        const roomSnapshot = await getDocs(query(collection(db, "rooms"), where("active", "==", true)));
+        const rooms = roomSnapshot.docs
+            .map((roomDoc) => roomDoc.data().roomNo)
+            .filter(Boolean)
+            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+        roomSelect.replaceChildren(new Option("Select Room Number", ""));
+        rooms.forEach((roomNo) => roomSelect.add(new Option(roomNo, roomNo)));
+        roomSelect.disabled = false;
+    } catch (error) {
+        console.error("Could not load public rooms:", error);
+        roomSelect.replaceChildren(new Option("Room list unavailable. Please try again.", ""));
+    }
+}
+
+loadPublicRooms();
 
 const dateInput = document.getElementById("dispatchDate");
 
