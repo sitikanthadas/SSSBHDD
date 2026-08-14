@@ -20,7 +20,7 @@
       </ul></nav>
     </aside>
     <main class="main-content">
-      <header class="page-header"><div><h1>Settings</h1><p>Manage rooms, room leaders, and your administrator account</p></div><div class="profile-icon"><i class="fa-solid fa-gear"></i></div></header>
+      <header class="page-header"><div><h1>Settings</h1><p>Manage rooms, subscriptions, collection plans, and your administrator account</p></div><div class="profile-icon"><i class="fa-solid fa-gear"></i></div></header>
       <div id="settingsMessage" class="page-message" role="status"></div>
       <div class="tabs" role="tablist"><button class="tab active" data-tab="rooms" type="button"><i class="fa-solid fa-door-open"></i> Rooms & leaders</button><button class="tab" data-tab="account" type="button"><i class="fa-solid fa-user-shield"></i> Admin account</button></div>
       <section class="tab-panel active" id="roomsPanel">
@@ -30,11 +30,20 @@
             <input id="editingRoomId" type="hidden">
             <label>Room number<input id="roomNo" required placeholder="Example: A-09"></label>
             <label>Room leader name<input id="leaderName" placeholder="Enter leader's name"></label>
-            <fieldset><legend>Newspaper subscriptions</legend><label class="check-label"><input id="hindu" type="checkbox"> The Hindu <span>₹270/month</span></label><label class="check-label"><input id="et" type="checkbox"> Economic Times <span>₹200/month</span></label><label class="check-label"><input id="mint" type="checkbox"> Mint <span>Rate to be set later</span></label></fieldset>
+            <fieldset><legend>Newspaper subscriptions</legend><label class="check-label"><input id="hindu" type="checkbox"> The Hindu <span id="hinduRateHint">Rate loading…</span></label><label class="check-label"><input id="et" type="checkbox"> Economic Times <span id="etRateHint">Rate loading…</span></label><label class="check-label"><input id="mint" type="checkbox"> Mint <span id="mintRateHint">Rate loading…</span></label></fieldset>
             <button class="primary-action" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save room</button><button id="cancelEdit" class="secondary-action" type="button" hidden>Cancel edit</button>
           </form>
-          <div class="settings-card guide-card"><h2><i class="fa-solid fa-circle-info"></i> How it works</h2><p>Rooms and leaders saved here appear on the dashboard and in the monthly payment history.</p><p>Disabling a room hides it from new daily distributions while preserving its previous payment history.</p></div>
+          <form id="billingSettingsForm" class="settings-card">
+            <h2><i class="fa-solid fa-wallet"></i> Collection & pricing</h2>
+            <p class="card-help">These settings control the room collection register automatically.</p>
+            <label>Collection name<input id="collectionName" required maxlength="50" placeholder="Example: Advance Collection"></label>
+            <label>Months to collect at one time<input id="collectionMonths" type="number" required min="1" max="24"></label>
+            <label>First collection month<input id="collectionAnchor" type="month" required></label>
+            <fieldset><legend>Monthly subscription rates</legend><label>The Hindu<input id="hinduRate" type="number" required min="0" step="1"></label><label>Economic Times<input id="etRate" type="number" required min="0" step="1"></label><label>Mint<input id="mintRate" type="number" required min="0" step="1"></label></fieldset>
+            <button class="primary-action" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save collection settings</button>
+          </form>
         </div>
+        <div class="settings-card guide-card"><h2><i class="fa-solid fa-circle-info"></i> How it works</h2><p>Rooms and leaders saved here appear on the dashboard, public room search, and collection register.</p><p>Disable a room temporarily. Delete permanently removes it from the dashboard and public search; old collection records are retained for accounting.</p></div>
         <div class="table-wrapper settings-table"><table><thead><tr><th>Room</th><th>Room leader</th><th>Subscriptions</th><th>Active</th><th>Actions</th></tr></thead><tbody id="roomsTable"><tr><td colspan="5">Loading rooms…</td></tr></tbody></table></div>
       </section>
       <section class="tab-panel" id="accountPanel">
