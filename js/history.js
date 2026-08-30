@@ -23,14 +23,14 @@ function renderConfig() {
   document.getElementById("collectionCycleTitle").textContent = config.collectionName;
   document.getElementById("collectionCycleSummary").textContent = monthsLabel;
   document.getElementById("chargeHeader").textContent = `${monthsLabel} charge`;
-  document.getElementById("collectionRegisterNote").textContent = `Amounts saved here are for this ${monthsLabel.toLowerCase()} collection plan.`;
+  document.getElementById("collectionRegisterNote").textContent = `Use Full payment for the billed amount, or enter a custom amount when needed.`;
   document.getElementById("rateNote").innerHTML = `<strong>Subscription rates:</strong> The Hindu ${money(config.hinduRate)}/month · ET ${money(config.etRate)}/month · Mint ${money(config.mintRate)}/month<br><a href="settings.html">Change collection settings</a>`;
 }
 
 async function loadCollection() {
   const month = monthInput.value;
   if (!month) return;
-  paymentTable.innerHTML = '<tr><td colspan="7">Loading collection register…</td></tr>';
+  paymentTable.innerHTML = '<tr><td colspan="8">Loading collection register…</td></tr>';
   try {
     const [configSnapshot, roomsSnapshot, recordsSnapshot] = await Promise.all([getDoc(doc(db, "appSettings", "billing")), getDocs(collection(db, "rooms")), getDocs(collection(db, "advanceCollections"))]);
     config = { ...DEFAULT_CONFIG, ...(configSnapshot.exists() ? configSnapshot.data() : {}) };
@@ -40,32 +40,62 @@ async function loadCollection() {
     activeRooms = roomsSnapshot.docs.map(item => item.data()).filter(room => room.active !== false);
     collectionRecords = new Map(recordsSnapshot.docs.map(item => [item.id, item.data()]));
     renderCollection(month);
-  } catch (error) { showMessage(`Could not load room collections: ${error.message}`, "error"); paymentTable.innerHTML = '<tr><td colspan="7">No collection data could be loaded.</td></tr>'; }
+  } catch (error) { showMessage(`Could not load room collections: ${error.message}`, "error"); paymentTable.innerHTML = '<tr><td colspan="8">No collection data could be loaded.</td></tr>'; }
+}
+
+function paymentState(due, received) {
+  if (received > due) return { balance: `Return ${money(received - due)}`, balanceClass: "change", badge: '<span class="badge change">Change due</span>' };
+  if (received === due) return { balance: "Settled", balanceClass: "settled", badge: '<span class="badge paid">Collected</span>' };
+  if (received > 0) return { balance: `${money(due - received)} due`, balanceClass: "due", badge: '<span class="badge pending">Part payment</span>' };
+  return { balance: `${money(due)} due`, balanceClass: "due", badge: '<span class="badge pending">Awaiting payment</span>' };
 }
 
 function renderCollection(month) {
   const start = cycleStart(month), end = addMonths(start, config.months - 1);
   let totalDue = 0, totalReceived = 0, complete = 0;
   paymentTable.innerHTML = activeRooms.sort((a, b) => a.roomNo.localeCompare(b.roomNo, undefined, { numeric: true })).map(room => {
-    const id = `${start}_${room.roomNo}`, record = collectionRecords.get(id), due = roomCharge(room) * config.months, paid = Number(record?.amountReceived || 0);
+    const id = `${start}_${room.roomNo}`, record = collectionRecords.get(id), due = roomCharge(room) * config.months, paid = Number(record?.amountReceived || 0), state = paymentState(due, paid);
     totalDue += due; totalReceived += paid; if (paid >= due) complete += 1;
-    const status = paid >= due ? '<span class="badge paid">Collected</span>' : paid > 0 ? '<span class="badge pending">Part payment</span>' : '<span class="badge pending">Awaiting payment</span>';
-    return `<tr><td>${escapeHtml(room.roomNo)}</td><td>${escapeHtml(room.leader || "Not added")}</td><td><div class="subscription-tags">${tags(room)}</div></td><td>${money(due)}</td><td><input class="payment-input" type="number" min="0" step="1" value="${paid}" data-collection="${id}"></td><td>${status}</td><td><button class="save-payment" data-room="${escapeHtml(room.roomNo)}"><i class="fa-solid fa-floppy-disk"></i> Save</button></td></tr>`;
-  }).join("") || '<tr><td colspan="7">No active rooms found.</td></tr>';
+    return `<tr data-room-row="${escapeHtml(room.roomNo)}" data-due="${due}"><td>${escapeHtml(room.roomNo)}</td><td>${escapeHtml(room.leader || "Not added")}</td><td><div class="subscription-tags">${tags(room)}</div></td><td>${money(due)}</td><td><span class="payment-value" data-received>${money(paid)}</span></td><td><span class="payment-balance ${state.balanceClass}" data-balance>${state.balance}</span></td><td data-status>${state.badge}</td><td><div class="payment-actions"><button class="quick-payment" data-room="${escapeHtml(room.roomNo)}" title="Save the full billed amount"><i class="fa-solid fa-check"></i> Full payment</button><button class="custom-payment" type="button"><i class="fa-solid fa-pen"></i> ${paid ? "Edit amount" : "Other amount"}</button><div class="custom-payment-form"><input class="payment-input" type="number" min="0" step="1" value="${paid}" aria-label="Amount received for room ${escapeHtml(room.roomNo)}" data-collection="${id}"><button class="save-payment" data-room="${escapeHtml(room.roomNo)}"><i class="fa-solid fa-floppy-disk"></i> Save</button></div></div></td></tr>`;
+  }).join("") || '<tr><td colspan="8">No active rooms found.</td></tr>';
   document.getElementById("advanceTotal").textContent = money(totalDue);
   document.getElementById("advanceReceived").textContent = money(totalReceived);
   document.getElementById("paidRooms").textContent = `${complete} / ${activeRooms.length}`;
   document.getElementById("advancePeriodLabel").textContent = `${monthText(start)} to ${monthText(end)} · ${config.months}-month collection cycle`;
 }
 
-paymentTable.addEventListener("click", async event => {
-  const button = event.target.closest(".save-payment"); if (!button || !currentUser) return;
-  const roomNo = button.dataset.room, start = cycleStart(monthInput.value), id = `${start}_${roomNo}`, amountReceived = Number(paymentTable.querySelector(`[data-collection="${id}"]`).value);
+function updatePaymentPreview(row, amountReceived) {
+  const due = Number(row.dataset.due), state = paymentState(due, amountReceived);
+  row.querySelector("[data-received]").textContent = money(amountReceived);
+  const balance = row.querySelector("[data-balance]"); balance.textContent = state.balance; balance.className = `payment-balance ${state.balanceClass}`;
+  row.querySelector("[data-status]").innerHTML = state.badge;
+}
+
+async function savePayment(roomNo, amountReceived, button) {
+  if (!currentUser) return;
+  const start = cycleStart(monthInput.value), id = `${start}_${roomNo}`;
   if (!Number.isFinite(amountReceived) || amountReceived < 0) { showMessage("Enter a valid received amount.", "error"); return; }
   button.disabled = true;
   const room = activeRooms.find(item => item.roomNo === roomNo);
-  try { await setDoc(doc(db, "advanceCollections", id), { roomNo, startMonth: start, endMonth: addMonths(start, config.months - 1), monthsCovered: config.months, amountDue: roomCharge(room) * config.months, amountReceived, updatedBy: currentUser.uid, updatedAt: serverTimestamp() }, { merge: true }); showMessage(`Collection for ${roomNo} saved.`, "success"); loadCollection(); }
-  catch (error) { showMessage(`Could not save collection: ${error.message}`, "error"); button.disabled = false; }
+  try {
+    await setDoc(doc(db, "advanceCollections", id), { roomNo, startMonth: start, endMonth: addMonths(start, config.months - 1), monthsCovered: config.months, amountDue: roomCharge(room) * config.months, amountReceived, updatedBy: currentUser.uid, updatedAt: serverTimestamp() }, { merge: true });
+    showMessage(`Collection for ${roomNo} saved.`, "success"); loadCollection();
+  } catch (error) { showMessage(`Could not save collection: ${error.message}`, "error"); button.disabled = false; }
+}
+
+paymentTable.addEventListener("input", event => {
+  const input = event.target.closest(".payment-input"); if (!input) return;
+  const value = Number(input.value); if (Number.isFinite(value) && value >= 0) updatePaymentPreview(input.closest("tr"), value);
+});
+
+paymentTable.addEventListener("click", async event => {
+  const customButton = event.target.closest(".custom-payment");
+  if (customButton) { const form = customButton.parentElement.querySelector(".custom-payment-form"); form.classList.toggle("open"); if (form.classList.contains("open")) form.querySelector("input").focus(); return; }
+  const fullButton = event.target.closest(".quick-payment");
+  if (fullButton) { const row = fullButton.closest("tr"); await savePayment(fullButton.dataset.room, Number(row.dataset.due), fullButton); return; }
+  const button = event.target.closest(".save-payment"); if (!button) return;
+  const roomNo = button.dataset.room, start = cycleStart(monthInput.value), id = `${start}_${roomNo}`, amountReceived = Number(paymentTable.querySelector(`[data-collection="${id}"]`).value);
+  await savePayment(roomNo, amountReceived, button);
 });
 document.getElementById("loadHistory").addEventListener("click", loadCollection);
 monthInput.addEventListener("change", loadCollection);
